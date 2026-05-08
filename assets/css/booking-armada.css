@@ -1,0 +1,315 @@
+.service-picker-locked {
+    background: linear-gradient(180deg, #f8fafc, #eef6f7);
+    border-color: rgba(15, 118, 110, 0.12);
+}
+
+.locked-selection {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 16px;
+    border-radius: 18px;
+    background: white;
+    border: 1px solid #dbe4ea;
+}
+
+.locked-selection strong {
+    color: var(--dark);
+    font-size: 1.02rem;
+    font-weight: 800;
+}
+
+.locked-selection span {
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.page-variant-armada .booking-status {
+    background: rgba(15, 118, 110, 0.12);
+    color: var(--primary-dark);
+    border-color: rgba(15, 118, 110, 0.20);
+}
+
+.page-variant-armada .dynamic-note.active {
+    background: rgba(15, 118, 110, 0.08);
+    color: var(--primary-dark);
+    border-color: rgba(15, 118, 110, 0.14);
+}
+
+.booking-side-card.highlight {
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), rgba(249, 115, 22, 0.10));
+    border-color: rgba(245, 158, 11, 0.24);
+}
+
+.page-variant-armada .booking-preview {
+    background: linear-gradient(180deg, #f8fafc, #f1f5f9);
+}
+
+.booking-panel-empty .booking-preview a {
+    color: var(--primary);
+    font-weight: 800;
+}
+
+.selection-driver-rate {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-top: 14px;
+    padding: 13px 15px;
+    border-radius: 18px;
+    background: linear-gradient(145deg, rgba(15, 118, 110, 0.08), rgba(245, 158, 11, 0.08));
+    border: 1px solid rgba(15, 118, 110, 0.12);
+}
+
+.selection-driver-rate span {
+    font-size: 0.71rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--primary-dark);
+}
+
+.selection-driver-rate strong {
+    color: var(--dark);
+    font-size: 0.9rem;
+    font-weight: 800;
+    text-align: right;
+}
+
+.driver-package-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 14px;
+    margin-bottom: 12px;
+}
+
+.driver-package-head .form-label {
+    margin-bottom: 0;
+}
+
+.driver-package-head small {
+    max-width: 320px;
+    color: var(--muted);
+    font-size: 0.76rem;
+    line-height: 1.45;
+    text-align: right;
+}
+
+.driver-package-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.driver-package-card {
+    position: relative;
+    display: grid;
+    gap: 6px;
+    padding: 15px 16px;
+    border-radius: 20px;
+    background: white;
+    border: 1px solid #dbe4ea;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.05);
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.driver-package-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(15, 118, 110, 0.18);
+    box-shadow: 0 16px 34px rgba(15, 23, 42, 0.08);
+}
+
+.driver-package-card input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.driver-package-card span {
+    color: var(--primary-dark);
+    font-size: 0.71rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.driver-package-card strong {
+    color: var(--dark);
+    font-size: 0.95rem;
+    font-weight: 800;
+    line-height: 1.35;
+}
+
+.driver-package-card small {
+    color: var(--muted);
+    font-size: 0.8rem;
+    line-height: 1.5;
+}
+
+.driver-package-card.is-active {
+    background: linear-gradient(145deg, rgba(15, 118, 110, 0.09), rgba(255, 255, 255, 0.98));
+    border-color: rgba(15, 118, 110, 0.22);
+    box-shadow: 0 18px 36px rgba(15, 118, 110, 0.10);
+}
+
+.armada-estimate-card {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 16px 18px;
+    border-radius: 20px;
+    border: 1px solid rgba(15, 118, 110, 0.12);
+    background: linear-gradient(180deg, #f8fafc, #eef8f7);
+}
+
+.armada-estimate-card span {
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--primary-dark);
+}
+
+.armada-estimate-card strong {
+    font-size: 1.5rem;
+    line-height: 1.1;
+    color: var(--dark);
+}
+
+.armada-estimate-card small {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: var(--muted);
+}
+
+.armada-estimate-card em {
+    font-style: normal;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+}
+
+.armada-estimate-card.is-pending {
+    background: linear-gradient(180deg, #fffaf0, #f8fafc);
+    border-color: rgba(245, 158, 11, 0.18);
+}
+
+.armada-estimate-card.is-ready {
+    background: linear-gradient(180deg, #ecfeff, #f8fafc);
+    border-color: rgba(15, 118, 110, 0.18);
+}
+
+/* Compact public sizing */
+.locked-selection {
+    gap: 4px;
+    padding: 14px;
+    border-radius: 16px;
+}
+
+.locked-selection strong {
+    font-size: 0.95rem;
+}
+
+.locked-selection span {
+    font-size: 0.84rem;
+    line-height: 1.55;
+}
+
+.armada-estimate-card {
+    gap: 6px;
+    padding: 14px 16px;
+    border-radius: 18px;
+}
+
+.armada-estimate-card span {
+    font-size: 0.72rem;
+}
+
+.armada-estimate-card strong {
+    font-size: 1.28rem;
+}
+
+.armada-estimate-card small {
+    font-size: 0.84rem;
+    line-height: 1.6;
+}
+
+.armada-estimate-card em {
+    font-size: 0.76rem;
+}
+
+.selection-driver-rate {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 16px;
+}
+
+.selection-driver-rate span {
+    font-size: 0.68rem;
+}
+
+.selection-driver-rate strong {
+    font-size: 0.84rem;
+}
+
+.driver-package-head {
+    margin-top: 12px;
+    margin-bottom: 10px;
+}
+
+.driver-package-head small {
+    font-size: 0.72rem;
+}
+
+.driver-package-grid {
+    gap: 10px;
+}
+
+.driver-package-card {
+    padding: 13px 14px;
+    border-radius: 18px;
+}
+
+.driver-package-card span {
+    font-size: 0.68rem;
+}
+
+.driver-package-card strong {
+    font-size: 0.88rem;
+}
+
+.driver-package-card small {
+    font-size: 0.76rem;
+}
+
+@media (max-width: 767px) {
+    .selection-driver-rate {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .selection-driver-rate strong {
+        text-align: left;
+    }
+
+    .driver-package-head {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .driver-package-head small {
+        max-width: none;
+        text-align: left;
+    }
+
+    .driver-package-grid {
+        grid-template-columns: 1fr;
+    }
+}

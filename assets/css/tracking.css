@@ -1,0 +1,609 @@
+.tracking-page {
+    background: var(--soft);
+}
+
+.tracking-hero {
+    position: relative;
+    padding: 135px 0 80px;
+    overflow: hidden;
+    color: white;
+    background:
+        linear-gradient(120deg, rgba(6, 17, 31, 0.96), rgba(6, 78, 59, 0.84)),
+        url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1800&q=80') center/cover no-repeat;
+}
+
+.tracking-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 18% 22%, rgba(245, 158, 11, 0.24), transparent 28%),
+        radial-gradient(circle at 82% 72%, rgba(20, 184, 166, 0.22), transparent 34%);
+}
+
+.tracking-hero .container {
+    position: relative;
+    z-index: 2;
+}
+
+.tracking-copy h1 {
+    max-width: 720px;
+    font-size: clamp(2.25rem, 4.8vw, 4.3rem);
+    line-height: 1.03;
+    font-weight: 800;
+    letter-spacing: -0.06em;
+    margin-bottom: 18px;
+}
+
+.page-label {
+    display: inline-flex;
+    padding: 9px 16px;
+    border-radius: 999px;
+    background: rgba(245, 158, 11, 0.14);
+    border: 1px solid rgba(245, 158, 11, 0.32);
+    color: #fde68a;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.section-kicker {
+    display: inline-flex;
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: rgba(245, 158, 11, 0.12);
+    color: #b45309;
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.tracking-copy p {
+    max-width: 620px;
+    color: rgba(255, 255, 255, 0.76);
+    line-height: 1.8;
+}
+
+.tracking-search-card,
+.tracking-result-card {
+    border-radius: 32px;
+    background: white;
+    border: 1px solid rgba(15, 23, 42, 0.06);
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.10);
+}
+
+.tracking-search-card {
+    padding: 26px;
+}
+
+.tracking-result-card {
+    padding: 28px;
+    margin-top: 24px;
+}
+
+.tracking-search-card h2,
+.tracking-result-card h2 {
+    margin: 10px 0 0;
+    color: var(--dark);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+}
+
+.tracking-search-card p,
+.tracking-result-card p {
+    margin-top: 10px;
+    color: var(--muted);
+    line-height: 1.75;
+}
+
+.tracking-form {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.tracking-input {
+    min-height: 56px;
+    border-radius: 18px;
+    border: 1px solid #dbe4ea;
+    padding: 0 16px;
+    font-weight: 700;
+}
+
+.tracking-input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 0.2rem rgba(15, 118, 110, 0.12);
+}
+
+.result-key {
+    display: inline-flex;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: #f8fafc;
+    border: 1px solid #dbe4ea;
+    color: #0f172a;
+    font-size: 0.9rem;
+    font-weight: 800;
+}
+
+.tracking-meta-grid {
+    margin-top: 20px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+}
+
+.tracking-meta-card {
+    padding: 18px;
+    border-radius: 22px;
+    background: #f8fafc;
+    border: 1px solid #e5e7eb;
+}
+
+.tracking-meta-card small {
+    display: block;
+    color: var(--muted);
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.tracking-meta-card strong {
+    display: block;
+    margin-top: 8px;
+    color: var(--dark);
+    font-size: 1rem;
+}
+
+.tracking-status-row {
+    margin-top: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.tracking-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 800;
+}
+
+.tracking-badge.warning {
+    background: rgba(245, 158, 11, 0.12);
+    color: #b45309;
+}
+
+.tracking-badge.orange {
+    background: rgba(249, 115, 22, 0.12);
+    color: #c2410c;
+}
+
+.tracking-badge.info {
+    background: rgba(14, 165, 233, 0.12);
+    color: #0369a1;
+}
+
+.tracking-badge.primary {
+    background: rgba(15, 118, 110, 0.12);
+    color: #0f766e;
+}
+
+.tracking-badge.success {
+    background: rgba(34, 197, 94, 0.12);
+    color: #15803d;
+}
+
+.tracking-badge.danger {
+    background: rgba(239, 68, 68, 0.12);
+    color: #b91c1c;
+}
+
+.tracking-badge.muted {
+    background: rgba(148, 163, 184, 0.14);
+    color: #475569;
+}
+
+.tracking-note {
+    margin-top: 18px;
+    padding: 16px 18px;
+    border-radius: 20px;
+    background: rgba(15, 118, 110, 0.08);
+    border: 1px solid rgba(15, 118, 110, 0.12);
+    color: var(--primary-dark);
+    line-height: 1.7;
+}
+
+.tracking-note small {
+    display: block;
+    color: #0f766e;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.tracking-note strong {
+    display: block;
+    margin-top: 8px;
+    color: var(--primary-dark);
+    font-size: 0.96rem;
+    font-weight: 700;
+    line-height: 1.7;
+}
+
+.tracking-note-secondary {
+    background: rgba(15, 23, 42, 0.04);
+    border-color: rgba(15, 23, 42, 0.08);
+}
+
+.tracking-note-secondary small {
+    color: #475569;
+}
+
+.tracking-note-secondary strong {
+    color: #334155;
+}
+
+.tracking-note-summary {
+    background: rgba(245, 158, 11, 0.10);
+    border-color: rgba(245, 158, 11, 0.18);
+}
+
+.tracking-note-summary small {
+    color: #b45309;
+}
+
+.tracking-note-summary strong {
+    color: #7c2d12;
+}
+
+.tracking-progress-card {
+    margin-top: 18px;
+    padding: 20px;
+    border-radius: 24px;
+    background: #f8fafc;
+    border: 1px solid #e5e7eb;
+}
+
+.tracking-progress-label {
+    display: block;
+    color: #64748b;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.tracking-progress-list {
+    display: grid;
+    gap: 12px;
+    margin-top: 14px;
+}
+
+.tracking-progress-item {
+    display: grid;
+    grid-template-columns: 18px 1fr;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 12px 0;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.tracking-progress-item:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.tracking-progress-dot {
+    position: relative;
+    width: 18px;
+    height: 18px;
+    border-radius: 999px;
+    margin-top: 2px;
+    background: rgba(148, 163, 184, 0.18);
+    border: 2px solid rgba(148, 163, 184, 0.45);
+}
+
+.tracking-progress-item strong {
+    display: block;
+    color: var(--dark);
+    font-size: 0.94rem;
+}
+
+.tracking-progress-item p {
+    margin: 5px 0 0;
+    color: var(--muted);
+    font-size: 0.88rem;
+    line-height: 1.6;
+}
+
+.tracking-progress-item.state-done .tracking-progress-dot {
+    background: rgba(34, 197, 94, 0.18);
+    border-color: rgba(34, 197, 94, 0.55);
+}
+
+.tracking-progress-item.state-current .tracking-progress-dot {
+    background: rgba(245, 158, 11, 0.18);
+    border-color: rgba(245, 158, 11, 0.55);
+}
+
+.tracking-progress-item.state-current strong {
+    color: #92400e;
+}
+
+.tracking-progress-item.state-pending .tracking-progress-dot {
+    background: rgba(148, 163, 184, 0.10);
+    border-color: rgba(148, 163, 184, 0.32);
+}
+
+.tracking-actions {
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.tracking-empty {
+    margin-top: 24px;
+    padding: 24px;
+    border-radius: 26px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px dashed rgba(255, 255, 255, 0.24);
+    color: rgba(255, 255, 255, 0.78);
+    line-height: 1.8;
+}
+
+@media (max-width: 991px) {
+    .tracking-hero {
+        padding: 120px 0 70px;
+    }
+}
+
+@media (max-width: 767px) {
+    .tracking-form,
+    .tracking-meta-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .tracking-copy h1 {
+        font-size: 2.2rem;
+    }
+
+    .tracking-search-card,
+    .tracking-result-card {
+        padding: 22px;
+    }
+
+    .tracking-progress-card {
+        padding: 18px;
+        border-radius: 20px;
+    }
+}
+
+/* Compact public sizing */
+.tracking-hero {
+    padding: 122px 0 58px;
+}
+
+.tracking-hero .row {
+    --bs-gutter-x: 1.4rem;
+    --bs-gutter-y: 1.4rem;
+}
+
+.tracking-copy h1 {
+    max-width: 560px;
+    font-size: clamp(1.7rem, 3.6vw, 3.15rem);
+    margin-bottom: 12px;
+    line-height: 1.02;
+}
+
+.page-label {
+    padding: 7px 12px;
+    font-size: 0.68rem;
+    margin-bottom: 14px;
+}
+
+.section-kicker {
+    padding: 5px 10px;
+    font-size: 0.66rem;
+}
+
+.tracking-copy p {
+    max-width: 520px;
+    font-size: 0.84rem;
+    line-height: 1.58;
+}
+
+.tracking-search-card,
+.tracking-result-card {
+    border-radius: 24px;
+}
+
+.tracking-search-card {
+    padding: 18px;
+}
+
+.tracking-result-card {
+    padding: 19px;
+    margin-top: 16px;
+}
+
+.tracking-search-card h2,
+.tracking-result-card h2 {
+    font-size: 1.08rem;
+    margin-top: 8px;
+}
+
+.tracking-search-card p,
+.tracking-result-card p {
+    margin-top: 7px;
+    font-size: 0.8rem;
+    line-height: 1.55;
+}
+
+.tracking-form {
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.tracking-input {
+    min-height: 42px;
+    border-radius: 14px;
+    padding: 0 13px;
+    font-size: 0.8rem;
+}
+
+.result-key {
+    padding: 6px 11px;
+    font-size: 0.76rem;
+}
+
+.tracking-meta-grid {
+    margin-top: 14px;
+    gap: 10px;
+}
+
+.tracking-meta-card {
+    padding: 13px 14px;
+    border-radius: 16px;
+}
+
+.tracking-meta-card small {
+    font-size: 0.64rem;
+}
+
+.tracking-meta-card strong {
+    margin-top: 5px;
+    font-size: 0.82rem;
+    line-height: 1.45;
+}
+
+.tracking-status-row {
+    margin-top: 14px;
+    gap: 8px;
+}
+
+.tracking-badge {
+    padding: 6px 11px;
+    font-size: 0.7rem;
+}
+
+.tracking-note {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: 16px;
+}
+
+.tracking-note small {
+    font-size: 0.64rem;
+}
+
+.tracking-note strong {
+    margin-top: 6px;
+    font-size: 0.8rem;
+    line-height: 1.55;
+}
+
+.tracking-progress-card {
+    margin-top: 14px;
+    padding: 14px;
+    border-radius: 18px;
+}
+
+.tracking-progress-label {
+    font-size: 0.64rem;
+}
+
+.tracking-progress-list {
+    gap: 10px;
+    margin-top: 11px;
+}
+
+.tracking-progress-item {
+    grid-template-columns: 16px 1fr;
+    gap: 9px;
+    padding: 9px 0;
+}
+
+.tracking-progress-dot {
+    width: 16px;
+    height: 16px;
+}
+
+.tracking-progress-item strong {
+    font-size: 0.8rem;
+}
+
+.tracking-progress-item p {
+    margin-top: 4px;
+    font-size: 0.76rem;
+    line-height: 1.5;
+}
+
+.tracking-actions {
+    margin-top: 16px;
+    gap: 8px;
+}
+
+.tracking-search-card .btn,
+.tracking-actions .btn {
+    min-height: 38px;
+    padding: 0 13px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 800;
+}
+
+.tracking-empty {
+    margin-top: 18px;
+    padding: 16px;
+    border-radius: 18px;
+    font-size: 0.8rem;
+    line-height: 1.55;
+}
+
+@media (max-width: 991px) {
+    .tracking-hero {
+        padding: 116px 0 54px;
+    }
+}
+
+@media (max-width: 767px) {
+    .tracking-copy h1 {
+        font-size: 1.62rem;
+    }
+
+    .tracking-search-card,
+    .tracking-result-card,
+    .tracking-progress-card {
+        padding: 15px;
+    }
+
+    .tracking-form {
+        gap: 7px;
+    }
+
+    .tracking-input,
+    .tracking-search-card .btn,
+    .tracking-actions .btn {
+        min-height: 36px;
+        font-size: 0.74rem;
+    }
+
+    .tracking-meta-card {
+        padding: 12px 13px;
+    }
+
+    .tracking-note,
+    .tracking-empty {
+        padding: 11px 12px;
+    }
+}
