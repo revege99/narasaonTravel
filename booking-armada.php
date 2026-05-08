@@ -134,6 +134,44 @@ function resolveArmadaPriceEstimate($armada, $durationValue, $durationUnit, $fal
     return $estimate;
 }
 
+function payloadValueText($payload, $key, $fallback = '-') {
+    $value = trim((string) ($payload[$key] ?? ''));
+    return $value !== '' ? $value : $fallback;
+}
+
+function buildArmadaBookingWhatsappMessage($payload, $bookingCode, $selectedArmada, $selectedBillingUnit) {
+    $includeDriver = isset($payload['include_driver']) && (string) $payload['include_driver'] === '1';
+    $selectedArmada['__include_driver'] = $includeDriver ? 1 : 0;
+
+    $durationValue = is_numeric($payload['durasiNilai'] ?? '') ? intval($payload['durasiNilai']) : 0;
+    $durationUnit = trim((string) ($payload['durasiUnit'] ?? ''));
+    $durationUnit = in_array($durationUnit, ['Hari', 'Jam'], true) ? $durationUnit : $selectedBillingUnit;
+    $pricingEstimate = resolveArmadaPriceEstimate($selectedArmada, $durationValue, $durationUnit, $selectedBillingUnit);
+    $durationText = $durationValue > 0 ? $durationValue . ' ' . strtolower($durationUnit) : '-';
+    $driverPriceText = $includeDriver ? $pricingEstimate['driver_price_label'] : 'Tidak dipilih';
+    $totalLabel = $pricingEstimate['is_calculated'] ? formatRupiah($pricingEstimate['total']) : 'Menunggu penyesuaian';
+
+    return "Halo Admin Narasaon Travel, saya ingin booking armada.\n\n"
+        . "*Kode Booking:* {$bookingCode}\n"
+        . "*Layanan:* " . trim((string) ($selectedArmada['service'] ?? 'Rental / Carter Mobil')) . "\n"
+        . "*Unit Pilihan:* " . trim((string) ($selectedArmada['mobil'] ?? 'Armada Pilihan')) . "\n"
+        . "*Paket Pengemudi:* " . $pricingEstimate['package_label'] . "\n"
+        . "*Tarif Dasar:* " . $pricingEstimate['base_price_label'] . "\n"
+        . "*Biaya Include Supir:* " . $driverPriceText . "\n"
+        . "*Tarif Terhitung:* " . $pricingEstimate['active_price_label'] . "\n"
+        . "*Estimasi Total:* " . $totalLabel . "\n"
+        . "*Keterangan Harga:* " . $pricingEstimate['summary'] . "\n"
+        . "*Nama:* " . payloadValueText($payload, 'nama') . "\n"
+        . "*WhatsApp:* " . payloadValueText($payload, 'whatsapp') . "\n"
+        . "*Tanggal Mulai:* " . payloadValueText($payload, 'tanggal') . "\n"
+        . "*Jam Mulai:* " . payloadValueText($payload, 'jam') . "\n"
+        . "*Lokasi Pengambilan:* " . payloadValueText($payload, 'lokasiJemput') . "\n"
+        . "*Tujuan/Area Penggunaan:* " . payloadValueText($payload, 'tujuan') . "\n"
+        . "*Durasi:* " . $durationText . "\n"
+        . "*Catatan:* " . payloadValueText($payload, 'catatan') . "\n\n"
+        . "Mohon info ketersediaan unit, detail biaya, dan langkah konfirmasinya.";
+}
+
 function findArmadaBySelection($conn, $armadaId, $mobilName) {
     if ($armadaId > 0) {
         $stmt = $conn->prepare('SELECT * FROM paket WHERE id = ? LIMIT 1');
@@ -442,7 +480,33 @@ if ($requestMethod === 'POST' && ($_POST['action'] ?? '') === 'save_whatsapp_dra
     exit;
 }
 
-if ($requestMethod === 'POST') {
+if ($requestMethod === 'POST' && ($_POST['action'] ?? '') === 'redirect_whatsapp_draft') {
+    if (!$selectedArmada) {
+        $bookingMessage = 'Armada yang dipilih tidak ditemukan. Silakan kembali ke halaman armada dan pilih unit kembali.';
+    } else {
+        $nama = trim($_POST['nama'] ?? '');
+        $whatsapp = trim($_POST['whatsapp'] ?? '');
+        $durasiNilai = is_numeric($_POST['durasiNilai'] ?? '') ? intval($_POST['durasiNilai']) : null;
+
+        if ($nama === '' || $whatsapp === '') {
+            $bookingMessage = 'Nama pemesan dan nomor WhatsApp wajib diisi.';
+        } elseif ($durasiNilai === null) {
+            $bookingMessage = 'Durasi pemakaian wajib diisi untuk booking armada.';
+        } else {
+            $draftResult = saveArmadaBookingRecord($conn, $_POST, $selectedArmada, $selectedBillingUnit, 'WhatsApp', $defaultWhatsappAdminNote);
+
+            if ($draftResult['success']) {
+                $waMessage = buildArmadaBookingWhatsappMessage($_POST, $draftResult['booking_code'], $selectedArmada, $selectedBillingUnit);
+                header('Location: ' . whatsappUrl($contactWhatsapp, $waMessage));
+                exit;
+            }
+
+            $bookingMessage = $draftResult['message'];
+        }
+    }
+}
+
+if ($requestMethod === 'POST' && !in_array(($_POST['action'] ?? ''), ['redirect_whatsapp_draft', 'save_whatsapp_draft'], true)) {
     if (!$selectedArmada) {
         $bookingMessage = 'Armada yang dipilih tidak ditemukan. Silakan kembali ke halaman armada dan pilih unit kembali.';
     } else {
@@ -751,7 +815,7 @@ $facilities = $selectedArmada ? array_filter(array_map('trim', explode(',', $sel
                                     <button type="submit" class="btn btn-main">
                                         Booking Lewat Web
                                     </button>
-                                    <button type="button" class="btn btn-wa" id="btnWhatsapp">
+                                    <button type="submit" class="btn btn-wa" id="btnWhatsapp" name="action" value="redirect_whatsapp_draft">
                                         Kirim ke WhatsApp
                                     </button>
                                 </div>

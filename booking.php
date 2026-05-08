@@ -93,6 +93,31 @@ function findBookingByCodeLocal($conn, $bookingCode) {
     return $booking;
 }
 
+function payloadValueText($payload, $key, $fallback = '-') {
+    $value = trim((string) ($payload[$key] ?? ''));
+    return $value !== '' ? $value : $fallback;
+}
+
+function buildServiceBookingWhatsappMessage($payload, $bookingCode) {
+    $scheduleText = trim(payloadValueText($payload, 'tanggal', '') . ' ' . payloadValueText($payload, 'jam', ''));
+    $scheduleText = $scheduleText !== '' ? $scheduleText : '-';
+
+    return "Halo Admin Narasaon Travel, saya ingin melakukan booking layanan.\n\n"
+        . "*Kode Booking:* {$bookingCode}\n"
+        . "*Jenis Layanan:* " . payloadValueText($payload, 'layanan') . "\n"
+        . "*Nama:* " . payloadValueText($payload, 'nama') . "\n"
+        . "*WhatsApp:* " . payloadValueText($payload, 'whatsapp') . "\n"
+        . "*Tanggal:* " . payloadValueText($payload, 'tanggal') . "\n"
+        . "*Jam:* " . payloadValueText($payload, 'jam') . "\n"
+        . "*Lokasi Jemput:* " . payloadValueText($payload, 'lokasiJemput') . "\n"
+        . "*Tujuan:* " . payloadValueText($payload, 'tujuan') . "\n"
+        . "*Jumlah Penumpang:* " . payloadValueText($payload, 'jumlahPenumpang') . "\n"
+        . "*Jumlah Barang:* " . payloadValueText($payload, 'jumlahBarang') . "\n"
+        . "*Durasi/Kebutuhan:* " . payloadValueText($payload, 'durasi') . "\n"
+        . "*Catatan:* " . payloadValueText($payload, 'catatan') . "\n\n"
+        . "Mohon info ketersediaan jadwal, unit yang cocok, dan estimasi biayanya.";
+}
+
 function saveServiceBookingRecord($conn, $payload, $sourceHint = 'Website', $defaultWhatsappAdminNote = null) {
     $draftBookingCode = trim((string) ($payload['draftBookingCode'] ?? ''));
     $existingBooking = $draftBookingCode !== '' ? findBookingByCodeLocal($conn, $draftBookingCode) : null;
@@ -261,7 +286,29 @@ if ($requestMethod === 'POST' && ($_POST['action'] ?? '') === 'save_whatsapp_dra
     exit;
 }
 
-if ($requestMethod === 'POST') {
+if ($requestMethod === 'POST' && ($_POST['action'] ?? '') === 'redirect_whatsapp_draft') {
+    $layanan = trim($_POST['layanan'] ?? '');
+    $nama = trim($_POST['nama'] ?? '');
+    $whatsapp = trim($_POST['whatsapp'] ?? '');
+
+    if (!in_array($layanan, $allowedServices, true)) {
+        $bookingMessage = 'Jenis layanan tidak valid. Silakan pilih salah satu layanan yang tersedia.';
+    } elseif ($nama === '' || $whatsapp === '') {
+        $bookingMessage = 'Nama pemesan dan nomor WhatsApp wajib diisi.';
+    } else {
+        $draftResult = saveServiceBookingRecord($conn, $_POST, 'WhatsApp', $defaultWhatsappAdminNote);
+
+        if ($draftResult['success']) {
+            $waMessage = buildServiceBookingWhatsappMessage($_POST, $draftResult['booking_code']);
+            header('Location: ' . whatsappUrl($contactWhatsapp, $waMessage));
+            exit;
+        }
+
+        $bookingMessage = $draftResult['message'];
+    }
+}
+
+if ($requestMethod === 'POST' && !in_array(($_POST['action'] ?? ''), ['redirect_whatsapp_draft', 'save_whatsapp_draft'], true)) {
     $layanan = trim($_POST['layanan'] ?? '');
     $nama = trim($_POST['nama'] ?? '');
     $whatsapp = trim($_POST['whatsapp'] ?? '');
@@ -443,7 +490,7 @@ if ($requestMethod === 'POST') {
                                 <button type="submit" class="btn btn-main">
                                     Booking Lewat Web
                                 </button>
-                                <button type="button" class="btn btn-wa" id="btnWhatsapp">
+                                <button type="submit" class="btn btn-wa" id="btnWhatsapp" name="action" value="redirect_whatsapp_draft">
                                     Kirim ke WhatsApp
                                 </button>
                             </div>

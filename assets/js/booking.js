@@ -304,28 +304,29 @@ Mohon info ketersediaan jadwal, unit yang cocok, dan estimasi biayanya.`;
 
     layanan.addEventListener('change', updateServiceUI);
 
-    btnWhatsapp.addEventListener('click', async function () {
-        if (!validateMainFields()) {
-            return;
-        }
+    if (btnWhatsapp && (btnWhatsapp.getAttribute('type') || '').toLowerCase() === 'button') {
+        btnWhatsapp.addEventListener('click', async function () {
+            if (!validateMainFields()) {
+                return;
+            }
 
-        try {
-            setWhatsappLoading(true);
+            try {
+                setWhatsappLoading(true);
 
-            const result = await saveWhatsappDraft();
-            setDraftBookingCode(result.booking_code || '');
+                const result = await saveWhatsappDraft();
+                setDraftBookingCode(result.booking_code || '');
 
-            const message = encodeURIComponent(generateMessage(result.booking_code || ''));
-            const waUrl = `https://wa.me/${adminWhatsapp}?text=${message}`;
+                const message = encodeURIComponent(generateMessage(result.booking_code || ''));
+                const waUrl = `https://wa.me/${adminWhatsapp}?text=${message}`;
 
-            window.open(waUrl, '_blank');
-            showToast(result.message || 'Draft booking WhatsApp berhasil disimpan.');
-        } catch (error) {
-            showToast(error.message || 'Gagal menyiapkan draft booking WhatsApp.');
-        } finally {
-            setWhatsappLoading(false);
-        }
-    });
+                window.location.href = waUrl;
+            } catch (error) {
+                showToast(error.message || 'Gagal menyiapkan draft booking WhatsApp.');
+            } finally {
+                setWhatsappLoading(false);
+            }
+        });
+    }
 
     updateServiceUI();
     updatePreview();
